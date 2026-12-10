@@ -75,7 +75,7 @@
             <TableColumn fx:id="colProfesional" text="Profesional" prefWidth="160"/>
             <TableColumn fx:id="colDetalle" text="Especialidad / turno" prefWidth="170"/>
             <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="170"/>
-            <TableColumn fx:id="colValor" text="Valor" prefWidth="80"/>
+            <TableColumn fx:id="colValor" text="Valor"/>
         </columns>
     </TableView>
 
