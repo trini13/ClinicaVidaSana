@@ -1,0 +1,11 @@
+# Compilación y dependencias
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
