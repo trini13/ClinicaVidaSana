@@ -219,6 +219,13 @@ public class MainController {
      */
     private Cita construirCitaDesdeFormulario(int idCita) {
         LocalDate fecha = dpFecha.getValue();
+
+        if (fecha != null && fecha.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "No es posible agendar citas en fechas anteriores al día actual."
+            );
+        }
+
         String hora = cmbHora.getValue();
         if (fecha == null || hora == null) {
             throw new IllegalArgumentException("Debe indicar la fecha y la hora de la cita.");
