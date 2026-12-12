@@ -124,6 +124,11 @@ public class MainController {
     /** Vuelve a leer las citas desde la base de datos y refresca la tabla. */
     private void recargarCitas() {
         todasLasCitas = repository.listarCitas();
+
+        todasLasCitas.sort(
+                (c1, c2) -> c1.getFechaHora().compareTo(c2.getFechaHora())
+        );
+
         aplicarFiltro();
     }
 
