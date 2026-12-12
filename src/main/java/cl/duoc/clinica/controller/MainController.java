@@ -232,6 +232,7 @@ public class MainController {
     @FXML
     private void onLimpiar() {
         limpiarFormulario();
+        txtBuscar.clear();
     }
 
     // ===================== Apoyo =====================
