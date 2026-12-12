@@ -231,8 +231,17 @@ public class MainController {
             throw new IllegalArgumentException("Debe indicar la fecha y la hora de la cita.");
         }
         String motivo = txtMotivo.getText();
-        if (motivo != null && motivo.length() > LARGO_MAX_MOTIVO) {
-            throw new IllegalArgumentException("El motivo no puede superar los " + LARGO_MAX_MOTIVO + " caracteres.");
+
+        if (motivo == null || motivo.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar un motivo para la cita."
+            );
+        }
+
+        if (motivo.length() > LARGO_MAX_MOTIVO) {
+            throw new IllegalArgumentException(
+                    "El motivo no puede superar los " + LARGO_MAX_MOTIVO + " caracteres."
+            );
         }
         LocalDateTime fechaHora = LocalDateTime.of(fecha, LocalTime.parse(hora, FORMATO_HORA));
         return new Cita(idCita, cmbPaciente.getValue(), cmbProfesional.getValue(), fechaHora, motivo);
