@@ -97,7 +97,16 @@ public class Paciente {
         if (telefono == null || telefono.isBlank()) {
             throw new IllegalArgumentException("El teléfono es obligatorio.");
         }
-        this.telefono = telefono.trim();
+
+        telefono = telefono.trim();
+
+        if (!telefono.matches("\\d{9}")) {
+            throw new IllegalArgumentException(
+                    "El teléfono debe contener exactamente 9 dígitos."
+            );
+        }
+
+        this.telefono = telefono;
     }
 
     @Override
