@@ -260,4 +260,23 @@ public class MainController {
         alerta.setHeaderText(null);
         alerta.showAndWait();
     }
+
+    if (respuesta.isPresent() && respuesta.get() == ButtonType.YES) {
+        try {
+            repository.eliminarCita(seleccionada.getIdCita());
+            recargarCitas();
+            limpiarFormulario();
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Cita eliminada",
+                    "La cita fue eliminada correctamente."
+            );
+
+        } catch (AccesoDatosException e) {
+            mostrarAlerta(Alert.AlertType.ERROR,
+                    "Error de base de datos",
+                    e.getMessage());
+        }
+    }
 }
