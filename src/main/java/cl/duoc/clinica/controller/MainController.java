@@ -141,8 +141,12 @@ public class MainController {
 
     private void actualizarResumen(List<Cita> mostradas) {
         int total = repository.calcularMontoTotal(mostradas);
-        lblResumen.setText("Citas mostradas: " + mostradas.size()
-                + "   |   Monto total: $" + formatoPesos.format(total));
+
+        lblResumen.setText(
+                "Total de citas: " + todasLasCitas.size()
+                        + " | Mostradas: " + mostradas.size()
+                        + " | Monto total: $" + formatoPesos.format(total)
+        );
     }
 
     // ===================== Acciones de los botones =====================
