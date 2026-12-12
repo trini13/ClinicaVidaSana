@@ -233,13 +233,15 @@ public class MainController {
     private void onLimpiar() {
         limpiarFormulario();
 
+        txtBuscar.clear();
+        aplicarFiltro();
+
         mostrarAlerta(
                 Alert.AlertType.INFORMATION,
                 "Formulario limpiado",
                 "Los campos fueron limpiados correctamente."
         );
     }
-
     // ===================== Apoyo =====================
 
     /**
