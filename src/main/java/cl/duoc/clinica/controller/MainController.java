@@ -185,14 +185,21 @@ public class MainController {
     @FXML
     private void onEliminar() {
         Cita seleccionada = tablaCitas.getSelectionModel().getSelectedItem();
+
         if (seleccionada == null) {
             return;
         }
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+
+        Alert confirmacion = new Alert(
+                Alert.AlertType.CONFIRMATION,
                 "¿Eliminar la cita de " + seleccionada.getNombrePaciente() + "?",
-                ButtonType.YES, ButtonType.NO);
+                ButtonType.YES,
+                ButtonType.NO
+        );
+
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText(null);
+
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
 
         if (respuesta.isPresent() && respuesta.get() == ButtonType.YES) {
@@ -200,8 +207,19 @@ public class MainController {
                 repository.eliminarCita(seleccionada.getIdCita());
                 recargarCitas();
                 limpiarFormulario();
+
+                mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
+                        "Cita eliminada",
+                        "La cita fue eliminada correctamente."
+                );
+
             } catch (AccesoDatosException e) {
-                mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+                mostrarAlerta(
+                        Alert.AlertType.ERROR,
+                        "Error de base de datos",
+                        e.getMessage()
+                );
             }
         }
     }
@@ -277,22 +295,4 @@ public class MainController {
         alerta.showAndWait();
     }
 
-    if (respuesta.isPresent() && respuesta.get() == ButtonType.YES) {
-        try {
-            repository.eliminarCita(seleccionada.getIdCita());
-            recargarCitas();
-            limpiarFormulario();
-
-            mostrarAlerta(
-                    Alert.AlertType.INFORMATION,
-                    "Cita eliminada",
-                    "La cita fue eliminada correctamente."
-            );
-
-        } catch (AccesoDatosException e) {
-            mostrarAlerta(Alert.AlertType.ERROR,
-                    "Error de base de datos",
-                    e.getMessage());
-        }
-    }
 }
