@@ -55,7 +55,16 @@ public class Paciente {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT es obligatorio.");
         }
-        this.rut = rut.trim();
+
+        rut = rut.trim();
+
+        if (!rut.matches("\\d{7,8}-[0-9kK]")) {
+            throw new IllegalArgumentException(
+                    "El formato del RUT es inválido."
+            );
+        }
+
+        this.rut = rut;
     }
 
     public String getNombre() {
