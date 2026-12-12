@@ -232,7 +232,12 @@ public class MainController {
     @FXML
     private void onLimpiar() {
         limpiarFormulario();
-        txtBuscar.clear();
+
+        mostrarAlerta(
+                Alert.AlertType.INFORMATION,
+                "Formulario limpiado",
+                "Los campos fueron limpiados correctamente."
+        );
     }
 
     // ===================== Apoyo =====================
