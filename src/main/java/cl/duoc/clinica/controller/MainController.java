@@ -262,9 +262,13 @@ public class MainController {
         }
 
         String hora = cmbHora.getValue();
+
         if (fecha == null || hora == null) {
-            throw new IllegalArgumentException("Debe indicar la fecha y la hora de la cita.");
+            throw new IllegalArgumentException(
+                    "Debe indicar la fecha y la hora de la cita."
+            );
         }
+
         String motivo = txtMotivo.getText();
 
         if (motivo == null || motivo.trim().isEmpty()) {
@@ -278,8 +282,25 @@ public class MainController {
                     "El motivo no puede superar los " + LARGO_MAX_MOTIVO + " caracteres."
             );
         }
-        LocalDateTime fechaHora = LocalDateTime.of(fecha, LocalTime.parse(hora, FORMATO_HORA));
-        return new Cita(idCita, cmbPaciente.getValue(), cmbProfesional.getValue(), fechaHora, motivo);
+
+        LocalDateTime fechaHora = LocalDateTime.of(
+                fecha,
+                LocalTime.parse(hora, FORMATO_HORA)
+        );
+
+        if (fechaHora.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException(
+                    "La fecha y hora de la cita deben ser posteriores a la actual."
+            );
+        }
+
+        return new Cita(
+                idCita,
+                cmbPaciente.getValue(),
+                cmbProfesional.getValue(),
+                fechaHora,
+                motivo
+        );
     }
 
     /** Pasa los datos de la cita seleccionada al formulario para poder editarla. */
