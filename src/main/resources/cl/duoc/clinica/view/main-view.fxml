@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox spacing="12" prefWidth="940" prefHeight="660" xmlns="http://javafx.com/javafx/21"
@@ -20,8 +21,13 @@
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
-    <Label text="Clínica Vida Sana - Agenda de citas"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Clínica Vida Sana - Agenda de citas"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Pacientes" onAction="#onAbrirPacientes"/>
+        <Button text="Profesionales" onAction="#onAbrirProfesionales"/>
+    </HBox>
 
     <!-- Formulario de la cita -->
     <GridPane hgap="12" vgap="10">
@@ -75,7 +81,7 @@
             <TableColumn fx:id="colProfesional" text="Profesional" prefWidth="160"/>
             <TableColumn fx:id="colDetalle" text="Especialidad / turno" prefWidth="170"/>
             <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="170"/>
-            <TableColumn fx:id="colValor" text="Valor"/>
+            <TableColumn fx:id="colValor" text="Valor" prefWidth="80"/>
         </columns>
     </TableView>
 
