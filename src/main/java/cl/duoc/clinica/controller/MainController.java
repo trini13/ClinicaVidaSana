@@ -10,6 +10,9 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -19,7 +22,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -112,13 +118,30 @@ public class MainController {
 
     private void cargarDatosIniciales() {
         try {
-            cmbPaciente.setItems(FXCollections.observableArrayList(repository.listarPacientes()));
-            cmbProfesional.setItems(FXCollections.observableArrayList(repository.listarProfesionales()));
+            recargarCombos();
             recargarCitas();
         } catch (AccesoDatosException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos",
                     e.getMessage() + "\nRevise que MySQL esté iniciado en XAMPP.");
         }
+    }
+
+    /** Vuelve a leer pacientes y profesionales, conservando lo que estaba elegido si sigue existiendo. */
+    private void recargarCombos() {
+        int idPaciente = cmbPaciente.getValue() == null ? 0 : cmbPaciente.getValue().getIdPaciente();
+        int idProfesional = cmbProfesional.getValue() == null ? 0 : cmbProfesional.getValue().getIdProfesional();
+
+        cmbPaciente.setValue(null);
+        cmbProfesional.setValue(null);
+        cmbPaciente.setItems(FXCollections.observableArrayList(repository.listarPacientes()));
+        cmbProfesional.setItems(FXCollections.observableArrayList(repository.listarProfesionales()));
+
+        cmbPaciente.getItems().stream()
+                .filter(p -> p.getIdPaciente() == idPaciente)
+                .findFirst().ifPresent(cmbPaciente::setValue);
+        cmbProfesional.getItems().stream()
+                .filter(p -> p.getIdProfesional() == idProfesional)
+                .findFirst().ifPresent(cmbProfesional::setValue);
     }
 
     /** Vuelve a leer las citas desde la base de datos y refresca la tabla. */
@@ -237,6 +260,7 @@ public class MainController {
     private void onLimpiar() {
         limpiarFormulario();
 
+
         txtBuscar.clear();
         aplicarFiltro();
 
@@ -246,6 +270,42 @@ public class MainController {
                 "Los campos fueron limpiados correctamente."
         );
     }
+=======
+    // ===================== Navegación entre vistas =====================
+
+    @FXML
+    private void onAbrirPacientes() {
+        abrirVentana("/cl/duoc/clinica/view/pacientes-view.fxml", "Pacientes");
+    }
+
+    @FXML
+    private void onAbrirProfesionales() {
+        abrirVentana("/cl/duoc/clinica/view/profesionales-view.fxml", "Profesionales");
+    }
+
+    /**
+     * Abre una vista secundaria en una ventana modal (bloquea la principal mientras está abierta).
+     * Al cerrarla, se vuelven a leer los datos para que los cambios aparezcan en esta pantalla.
+     */
+    private void abrirVentana(String rutaFxml, String titulo) {
+        try {
+            Parent raiz = FXMLLoader.load(getClass().getResource(rutaFxml));
+            Stage ventana = new Stage();
+            ventana.setTitle(titulo);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.initOwner(tablaCitas.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            recargarCombos();
+            recargarCitas();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la ventana: " + e.getMessage());
+        } catch (AccesoDatosException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+        }
+    }
+
     // ===================== Apoyo =====================
 
     /**
