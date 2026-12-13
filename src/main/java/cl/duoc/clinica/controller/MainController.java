@@ -270,7 +270,6 @@ public class MainController {
                 "Los campos fueron limpiados correctamente."
         );
     }
-=======
     // ===================== Navegación entre vistas =====================
 
     @FXML
