@@ -147,6 +147,11 @@ public class MainController {
     /** Vuelve a leer las citas desde la base de datos y refresca la tabla. */
     private void recargarCitas() {
         todasLasCitas = repository.listarCitas();
+
+        todasLasCitas.sort(
+                (c1, c2) -> c1.getFechaHora().compareTo(c2.getFechaHora())
+        );
+
         aplicarFiltro();
     }
 
@@ -159,8 +164,12 @@ public class MainController {
 
     private void actualizarResumen(List<Cita> mostradas) {
         int total = repository.calcularMontoTotal(mostradas);
-        lblResumen.setText("Citas mostradas: " + mostradas.size()
-                + "   |   Monto total: $" + formatoPesos.format(total));
+
+        lblResumen.setText(
+                "Total de citas: " + todasLasCitas.size()
+                        + " | Mostradas: " + mostradas.size()
+                        + " | Monto total: $" + formatoPesos.format(total)
+        );
     }
 
     // ===================== Acciones de los botones =====================
@@ -208,14 +217,21 @@ public class MainController {
     @FXML
     private void onEliminar() {
         Cita seleccionada = tablaCitas.getSelectionModel().getSelectedItem();
+
         if (seleccionada == null) {
             return;
         }
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+
+        Alert confirmacion = new Alert(
+                Alert.AlertType.CONFIRMATION,
                 "¿Eliminar la cita de " + seleccionada.getNombrePaciente() + "?",
-                ButtonType.YES, ButtonType.NO);
+                ButtonType.YES,
+                ButtonType.NO
+        );
+
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText(null);
+
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
 
         if (respuesta.isPresent() && respuesta.get() == ButtonType.YES) {
@@ -223,8 +239,19 @@ public class MainController {
                 repository.eliminarCita(seleccionada.getIdCita());
                 recargarCitas();
                 limpiarFormulario();
+
+                mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
+                        "Cita eliminada",
+                        "La cita fue eliminada correctamente."
+                );
+
             } catch (AccesoDatosException e) {
-                mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+                mostrarAlerta(
+                        Alert.AlertType.ERROR,
+                        "Error de base de datos",
+                        e.getMessage()
+                );
             }
         }
     }
@@ -232,8 +259,18 @@ public class MainController {
     @FXML
     private void onLimpiar() {
         limpiarFormulario();
-    }
 
+
+        txtBuscar.clear();
+        aplicarFiltro();
+
+        mostrarAlerta(
+                Alert.AlertType.INFORMATION,
+                "Formulario limpiado",
+                "Los campos fueron limpiados correctamente."
+        );
+    }
+=======
     // ===================== Navegación entre vistas =====================
 
     @FXML
@@ -277,16 +314,53 @@ public class MainController {
      */
     private Cita construirCitaDesdeFormulario(int idCita) {
         LocalDate fecha = dpFecha.getValue();
+
+        if (fecha != null && fecha.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "No es posible agendar citas en fechas anteriores al día actual."
+            );
+        }
+
         String hora = cmbHora.getValue();
+
         if (fecha == null || hora == null) {
-            throw new IllegalArgumentException("Debe indicar la fecha y la hora de la cita.");
+            throw new IllegalArgumentException(
+                    "Debe indicar la fecha y la hora de la cita."
+            );
         }
+
         String motivo = txtMotivo.getText();
-        if (motivo != null && motivo.length() > LARGO_MAX_MOTIVO) {
-            throw new IllegalArgumentException("El motivo no puede superar los " + LARGO_MAX_MOTIVO + " caracteres.");
+
+        if (motivo == null || motivo.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar un motivo para la cita."
+            );
         }
-        LocalDateTime fechaHora = LocalDateTime.of(fecha, LocalTime.parse(hora, FORMATO_HORA));
-        return new Cita(idCita, cmbPaciente.getValue(), cmbProfesional.getValue(), fechaHora, motivo);
+
+        if (motivo.length() > LARGO_MAX_MOTIVO) {
+            throw new IllegalArgumentException(
+                    "El motivo no puede superar los " + LARGO_MAX_MOTIVO + " caracteres."
+            );
+        }
+
+        LocalDateTime fechaHora = LocalDateTime.of(
+                fecha,
+                LocalTime.parse(hora, FORMATO_HORA)
+        );
+
+        if (fechaHora.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException(
+                    "La fecha y hora de la cita deben ser posteriores a la actual."
+            );
+        }
+
+        return new Cita(
+                idCita,
+                cmbPaciente.getValue(),
+                cmbProfesional.getValue(),
+                fechaHora,
+                motivo
+        );
     }
 
     /** Pasa los datos de la cita seleccionada al formulario para poder editarla. */
@@ -318,4 +392,5 @@ public class MainController {
         alerta.setHeaderText(null);
         alerta.showAndWait();
     }
+
 }

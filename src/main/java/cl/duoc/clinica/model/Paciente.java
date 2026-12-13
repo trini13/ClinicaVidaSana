@@ -55,7 +55,16 @@ public class Paciente {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT es obligatorio.");
         }
-        this.rut = rut.trim();
+
+        rut = rut.trim();
+
+        if (!rut.matches("\\d{7,8}-[0-9kK]")) {
+            throw new IllegalArgumentException(
+                    "El formato del RUT es inválido."
+            );
+        }
+
+        this.rut = rut;
     }
 
     public String getNombre() {
@@ -88,7 +97,16 @@ public class Paciente {
         if (telefono == null || telefono.isBlank()) {
             throw new IllegalArgumentException("El teléfono es obligatorio.");
         }
-        this.telefono = telefono.trim();
+
+        telefono = telefono.trim();
+
+        if (!telefono.matches("\\d{9}")) {
+            throw new IllegalArgumentException(
+                    "El teléfono debe contener exactamente 9 dígitos."
+            );
+        }
+
+        this.telefono = telefono;
     }
 
     @Override
