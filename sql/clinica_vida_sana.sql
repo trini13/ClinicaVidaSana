@@ -59,14 +59,14 @@ INSERT INTO especialidad (nombre, valor_base) VALUES
                                                   ('Dermatología',     35000);
 
 INSERT INTO paciente (rut, nombre, fecha_nacimiento, telefono) VALUES
-                                                                   ('12345678-5', 'Ana Rojas',        '1990-04-12', '+56911111111'),
-                                                                   ('9876543-3',  'Luis Pérez',       '1985-09-30', '+56922222222'),
-                                                                   ('15234567-4', 'Camila Fuentes',   '1998-02-17', '+56933334444'),
-                                                                   ('7654321-6',  'Jorge Muñoz',      '1952-11-03', '+56944445555'),
-                                                                   ('26123456-4', 'Valentina Soto',   '2016-06-25', '+56955556666'),
-                                                                   ('18765432-7', 'Matías Araya',     '2001-09-09', '+56966667777'),
-                                                                   ('9123456-4',  'Francisca Díaz',   '1975-12-01', '+56977778888'),
-                                                                   ('13456789-9', 'Pedro González',   '1968-03-22', '+56988889999');
+                                                                   ('12345678-5', 'Ana Rojas',        '1990-04-12', '911111111'),
+                                                                   ('9876543-3',  'Luis Pérez',       '1985-09-30', '922222222'),
+                                                                   ('15234567-4', 'Camila Fuentes',   '1998-02-17', '933334444'),
+                                                                   ('7654321-6',  'Jorge Muñoz',      '1952-11-03', '944445555'),
+                                                                   ('26123456-4', 'Valentina Soto',   '2016-06-25', '955556666'),
+                                                                   ('18765432-7', 'Matías Araya',     '2001-09-09', '966667777'),
+                                                                   ('9123456-4',  'Francisca Díaz',   '1975-12-01', '977778888'),
+                                                                   ('13456789-9', 'Pedro González',   '1968-03-22', '988889999');
 
 INSERT INTO profesional (rut, nombre, tipo, id_especialidad, turno) VALUES
                                                                         ('11111111-1', 'Dra. Carla Soto',   'MEDICO',    1,    NULL),
