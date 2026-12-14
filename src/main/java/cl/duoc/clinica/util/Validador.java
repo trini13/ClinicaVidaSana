@@ -11,8 +11,8 @@ public final class Validador {
     /** 7 u 8 dígitos, guion y dígito verificador (0-9 o K). Ej: 12345678-5 */
     private static final Pattern RUT = Pattern.compile("^\\d{7,8}-[\\dkK]$");
 
-    /** Entre 8 y 12 dígitos, con un + opcional al inicio. Ej: +56911111111 */
-    private static final Pattern TELEFONO = Pattern.compile("^\\+?\\d{8,12}$");
+    /** Exactamente 9 dígitos, sin +56 ni espacios. Ej: 911111111 */
+    private static final Pattern TELEFONO = Pattern.compile("^\\d{9}$");
 
     private Validador() {
     }

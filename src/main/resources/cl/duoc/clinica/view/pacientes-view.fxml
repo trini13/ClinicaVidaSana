@@ -43,7 +43,7 @@
                     GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
         <Label text="Teléfono" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
-        <TextField fx:id="txtTelefono" promptText="911111111"
+        <TextField fx:id="txtTelefono" promptText="9 dígitos (ej: 912345678)"
                    GridPane.columnIndex="3" GridPane.rowIndex="1"/>
     </GridPane>
 
@@ -66,4 +66,3 @@
         </columns>
     </TableView>
 </VBox>
-

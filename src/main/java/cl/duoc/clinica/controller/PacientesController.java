@@ -152,7 +152,7 @@ public class PacientesController {
         String telefono = txtTelefono.getText() == null ? "" : txtTelefono.getText().trim();
         if (!Validador.telefonoValido(telefono)) {
             throw new IllegalArgumentException(
-                    "El teléfono debe tener entre 8 y 12 dígitos (puede empezar con +).");
+                    "El teléfono debe tener exactamente 9 dígitos (ejemplo: 912345678).");
         }
         return new Paciente(idPaciente, rut, txtNombre.getText(), dpNacimiento.getValue(), telefono);
     }
