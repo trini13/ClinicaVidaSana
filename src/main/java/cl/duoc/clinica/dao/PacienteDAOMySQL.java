@@ -73,7 +73,10 @@ public class PacienteDAOMySQL implements PacienteDAO {
             ps.setString(2, p.getNombre());
             ps.setDate(3, Date.valueOf(p.getFechaNacimiento()));
             ps.setString(4, p.getTelefono());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se guardó el paciente: la base de datos no insertó ninguna fila.");
+            }
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
                     p.setIdPaciente(keys.getInt(1)); // el objeto queda con el id que generó MySQL
@@ -97,7 +100,10 @@ public class PacienteDAOMySQL implements PacienteDAO {
             ps.setDate(3, Date.valueOf(p.getFechaNacimiento()));
             ps.setString(4, p.getTelefono());
             ps.setInt(5, p.getIdPaciente());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se actualizó el paciente: no existe un registro con ese id.");
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new AccesoDatosException("Ya existe otro paciente con el RUT " + p.getRut() + ".", e);
         } catch (SQLException e) {
@@ -111,7 +117,10 @@ public class PacienteDAOMySQL implements PacienteDAO {
         try (Connection con = ConexionBD.obtenerConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se eliminó el paciente: no existe un registro con ese id.");
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new AccesoDatosException("No se puede eliminar: el paciente tiene citas asociadas.", e);
         } catch (SQLException e) {

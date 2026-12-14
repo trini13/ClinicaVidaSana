@@ -76,7 +76,10 @@ public class CitaDAOMySQL implements CitaDAO {
             ps.setInt(2, c.getProfesional().getIdProfesional());
             ps.setTimestamp(3, Timestamp.valueOf(c.getFechaHora()));
             ps.setString(4, c.getMotivo());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se guardó la cita: la base de datos no insertó ninguna fila.");
+            }
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
                     c.setIdCita(keys.getInt(1));
@@ -98,7 +101,10 @@ public class CitaDAOMySQL implements CitaDAO {
             ps.setTimestamp(3, Timestamp.valueOf(c.getFechaHora()));
             ps.setString(4, c.getMotivo());
             ps.setInt(5, c.getIdCita());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se actualizó la cita: no existe un registro con ese id.");
+            }
         } catch (SQLException e) {
             throw new AccesoDatosException("No se pudo actualizar la cita.", e);
         }
@@ -110,7 +116,10 @@ public class CitaDAOMySQL implements CitaDAO {
         try (Connection con = ConexionBD.obtenerConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se eliminó la cita: no existe un registro con ese id.");
+            }
         } catch (SQLException e) {
             throw new AccesoDatosException("No se pudo eliminar la cita.", e);
         }

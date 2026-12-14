@@ -102,7 +102,10 @@ public class ProfesionalDAOMySQL implements ProfesionalDAO {
              PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             asignarDatos(ps, p);
             ps.setString(5, p.getTipo());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se guardó el profesional: la base de datos no insertó ninguna fila.");
+            }
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
                     p.setIdProfesional(keys.getInt(1));
@@ -123,7 +126,10 @@ public class ProfesionalDAOMySQL implements ProfesionalDAO {
              PreparedStatement ps = con.prepareStatement(sql)) {
             asignarDatos(ps, p);
             ps.setInt(5, p.getIdProfesional());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se actualizó el profesional: no existe un registro con ese id.");
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new AccesoDatosException("Ya existe otro profesional con el RUT " + p.getRut() + ".", e);
         } catch (SQLException e) {
@@ -137,7 +143,10 @@ public class ProfesionalDAOMySQL implements ProfesionalDAO {
         try (Connection con = ConexionBD.obtenerConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new AccesoDatosException("No se eliminó el profesional: no existe un registro con ese id.");
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new AccesoDatosException("No se puede eliminar: el profesional tiene citas asociadas.", e);
         } catch (SQLException e) {
