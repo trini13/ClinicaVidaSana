@@ -100,9 +100,9 @@ public class Paciente {
 
         telefono = telefono.trim();
 
-        if (!telefono.matches("\\+?\\d{8,12}")) {
+        if (!telefono.matches("\\d{9}")) {
             throw new IllegalArgumentException(
-                    "El teléfono debe tener entre 8 y 12 dígitos (puede empezar con +)."
+                    "El teléfono debe contener exactamente 9 dígitos."
             );
         }
 
