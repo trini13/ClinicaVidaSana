@@ -56,6 +56,7 @@ public class ProfesionalesController {
     private final ClinicaRepository repository = new ClinicaRepository();
     private final ObservableList<Profesional> profesionales = FXCollections.observableArrayList();
     private final NumberFormat formatoPesos = NumberFormat.getIntegerInstance(Locale.of("es", "CL"));
+    private Profesional profesionalPendiente;
 
     @FXML
     private void initialize() {
@@ -100,6 +101,31 @@ public class ProfesionalesController {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
         recargar();
+        aplicarPreseleccionProfesional();
+    }
+
+    /**
+     * Recibe un profesional desde otra vista para preseleccionarlo al abrir la ventana.
+     */
+    public void preseleccionarProfesional(Profesional profesional) {
+        this.profesionalPendiente = profesional;
+        if (tablaProfesionales != null && profesional != null) {
+            aplicarPreseleccionProfesional();
+        }
+    }
+
+    private void aplicarPreseleccionProfesional() {
+        if (profesionalPendiente == null || tablaProfesionales == null) {
+            return;
+        }
+        tablaProfesionales.getItems().stream()
+                .filter(p -> p.getIdProfesional() == profesionalPendiente.getIdProfesional())
+                .findFirst()
+                .ifPresent(p -> {
+                    tablaProfesionales.getSelectionModel().select(p);
+                    tablaProfesionales.scrollTo(p);
+                });
+        profesionalPendiente = null;
     }
 
     private void recargar() {
