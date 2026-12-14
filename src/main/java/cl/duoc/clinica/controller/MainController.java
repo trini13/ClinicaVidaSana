@@ -34,6 +34,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * CONTROLADOR de la pantalla principal (la "C" de MVC).
@@ -260,7 +261,6 @@ public class MainController {
     private void onLimpiar() {
         limpiarFormulario();
 
-
         txtBuscar.clear();
         aplicarFiltro();
 
@@ -270,25 +270,58 @@ public class MainController {
                 "Los campos fueron limpiados correctamente."
         );
     }
+
     // ===================== Navegación entre vistas =====================
 
     @FXML
     private void onAbrirPacientes() {
-        abrirVentana("/cl/duoc/clinica/view/pacientes-view.fxml", "Pacientes");
+        Cita seleccionada = tablaCitas.getSelectionModel().getSelectedItem();
+        Paciente pacienteInicial = cmbPaciente.getValue() != null
+                ? cmbPaciente.getValue()
+                : (seleccionada != null ? seleccionada.getPaciente() : null);
+
+        abrirVentana(
+                "/cl/duoc/clinica/view/pacientes-view.fxml",
+                "Pacientes",
+                controller -> {
+                    if (controller instanceof PacientesController pacientesCtrl && pacienteInicial != null) {
+                        pacientesCtrl.preseleccionarPaciente(pacienteInicial);
+                    }
+                }
+        );
     }
 
     @FXML
     private void onAbrirProfesionales() {
-        abrirVentana("/cl/duoc/clinica/view/profesionales-view.fxml", "Profesionales");
+        Cita seleccionada = tablaCitas.getSelectionModel().getSelectedItem();
+        Profesional profesionalInicial = cmbProfesional.getValue() != null
+                ? cmbProfesional.getValue()
+                : (seleccionada != null ? seleccionada.getProfesional() : null);
+
+        abrirVentana(
+                "/cl/duoc/clinica/view/profesionales-view.fxml",
+                "Profesionales",
+                controller -> {
+                    if (controller instanceof ProfesionalesController profesionalesCtrl && profesionalInicial != null) {
+                        profesionalesCtrl.preseleccionarProfesional(profesionalInicial);
+                    }
+                }
+        );
     }
 
     /**
-     * Abre una vista secundaria en una ventana modal (bloquea la principal mientras está abierta).
-     * Al cerrarla, se vuelven a leer los datos para que los cambios aparezcan en esta pantalla.
+     * Abre una vista secundaria en una ventana modal y permite transferir datos
+     * a su controlador antes de mostrarla. Al cerrarla, refresca combos y citas.
      */
-    private void abrirVentana(String rutaFxml, String titulo) {
+    private void abrirVentana(String rutaFxml, String titulo, Consumer<Object> configuradorControlador) {
         try {
-            Parent raiz = FXMLLoader.load(getClass().getResource(rutaFxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
+            Parent raiz = loader.load();
+
+            if (configuradorControlador != null) {
+                configuradorControlador.accept(loader.getController());
+            }
+
             Stage ventana = new Stage();
             ventana.setTitle(titulo);
             ventana.initModality(Modality.APPLICATION_MODAL);
@@ -391,5 +424,4 @@ public class MainController {
         alerta.setHeaderText(null);
         alerta.showAndWait();
     }
-
 }

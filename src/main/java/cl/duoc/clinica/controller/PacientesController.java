@@ -44,6 +44,7 @@ public class PacientesController {
 
     private final ClinicaRepository repository = new ClinicaRepository();
     private final ObservableList<Paciente> pacientes = FXCollections.observableArrayList();
+    private Paciente pacientePendiente;
 
     @FXML
     private void initialize() {
@@ -68,6 +69,31 @@ public class PacientesController {
         });
 
         recargar();
+        aplicarPreseleccionPaciente();
+    }
+
+    /**
+     * Recibe un paciente desde otra vista para preseleccionarlo al abrir la ventana.
+     */
+    public void preseleccionarPaciente(Paciente paciente) {
+        this.pacientePendiente = paciente;
+        if (tablaPacientes != null && paciente != null) {
+            aplicarPreseleccionPaciente();
+        }
+    }
+
+    private void aplicarPreseleccionPaciente() {
+        if (pacientePendiente == null || tablaPacientes == null) {
+            return;
+        }
+        tablaPacientes.getItems().stream()
+                .filter(p -> p.getIdPaciente() == pacientePendiente.getIdPaciente())
+                .findFirst()
+                .ifPresent(p -> {
+                    tablaPacientes.getSelectionModel().select(p);
+                    tablaPacientes.scrollTo(p);
+                });
+        pacientePendiente = null;
     }
 
     private void recargar() {
