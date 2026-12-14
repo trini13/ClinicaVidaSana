@@ -23,4 +23,21 @@ public final class ConexionBD {
     public static Connection obtenerConexion() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
+
+    /**
+     * Cierra una conexión de forma segura: no hace nada si es null y no lanza
+     * excepción si ya estaba cerrada. Los DAO usan try-with-resources, que
+     * cierra la conexión automáticamente al terminar cada operación; este
+     * método sirve para cerrarla a mano cuando haga falta.
+     */
+    public static void cerrar(Connection con) {
+        if (con == null) {
+            return;
+        }
+        try {
+            con.close();
+        } catch (SQLException e) {
+            System.err.println("No se pudo cerrar la conexión: " + e.getMessage());
+        }
+    }
 }
